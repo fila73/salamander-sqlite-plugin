@@ -110,7 +110,7 @@ BEGIN
     IDS_MENU_HELP_CONTENTS  "&Obsah\tF1"
     IDS_MENU_HELP_ABOUT     "&O prohlížeči SQLite..."
 
-    IDS_TBTT_OPEN           "Otevřít SQLite databázi (Ctrl+O)"
+    IDS_TBTT_OPEN           "Otevřít databázi SQLite (Ctrl+O)"
     IDS_TBTT_COPY           "Kopírovat vybranou buňku (Ctrl+C)"
     IDS_TBTT_REFRESH        "Obnovit data / znovu provést dotaz (F5)"
     IDS_TBTT_FIRST_PAGE     "První stránka (Alt+Home)"
@@ -137,7 +137,7 @@ BEGIN
     IDS_EXPORT_FILTER       "Soubory CSV (*.csv)\0*.csv\0Všechny soubory (*.*)\0*.*\0\0"
     IDS_NOT_A_SQLITE_DB     "Soubor '%s' není platnou databází SQLite."
     IDS_OPEN_DB_FILTER      "Databáze SQLite (*.db;*.sqlite;*.sqlite3;*.db3;*.s3db;*.sl3)\0*.db;*.sqlite;*.sqlite3;*.db3;*.s3db;*.sl3\0Všechny soubory (*.*)\0*.*\0\0"
-    IDS_OPEN_DB_TITLE       "Otevřít SQLite databázi"
+    IDS_OPEN_DB_TITLE       "Otevřít databázi SQLite"
     IDS_VIEW_DATA_TAB       "Data"
     IDS_VIEW_SCHEMA_TAB     "Schéma"
     IDS_VIEW_SQL_TAB        "SQL Dotaz"

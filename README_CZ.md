@@ -70,7 +70,7 @@ Skript přeloží obě jazykové verze a vytvoří `build\Release_x64\help\engli
 Plugin nápovědu hledá a otevírá sám (`src\help.cpp`, `HtmlHelpW` z `hhctrl.ocx`), ne přes hostitelovo `OpenHtmlHelp`. Jazyk určí podle jazykového modulu, který načetl (`czech.slg` znamená `czech`, cokoli jiného `english`), a otevře první existující soubor z tohoto seznamu:
 
 1. `<složka pluginu>\help\<jazyk>\sqlite.chm`
-3. Nápověda zůstává v `plugins/sqlite/help/<jazyk>/`; do vlastní složky `help` hostitele se nic kopírovat nemusí (viz hledání nápovědy výše).
+2. `<složka pluginu>\help\english\sqlite.chm`
 3. `<složka hostitele>\help\<jazyk>\sqlite.chm`
 4. `<složka hostitele>\help\english\sqlite.chm`
 
@@ -90,5 +90,5 @@ sqlite\help\english\sqlite.chm, sqlite\help\czech\sqlite.chm
 
 1. Zkopírujte složku `sqlite` (`sqlite.spl`, `lang/english.slg`, `lang/czech.slg`, `help/english/sqlite.chm`, `help/czech/sqlite.chm`) do složky `plugins` Open Salamandera, aby plugin ležel v `plugins/sqlite/sqlite.spl`.
 2. Spusťte Open Salamander, otevřete **Plugins -> Plugins Manager -> Add...** a vyberte `sqlite.spl`.
-3. Zkopírujte soubory nápovědy do složky `help` hostitelského programu (vedle jeho spustitelného souboru) tak, aby je plugin našel jako `help\english\sqlite.chm` a `help\czech\sqlite.chm`. Hostitel vybírá podsložku podle aktuálního jazykového modulu a jinak použije `help\english`.
+3. Nápověda zůstává v `plugins\sqlite\help\<jazyk>\`; do vlastní složky `help` hostitele se nic kopírovat nemusí (viz hledání nápovědy výše).
 4. Stiskněte `F3` na libovolném `.db` nebo `.sqlite` souboru pro okamžité zobrazení!
