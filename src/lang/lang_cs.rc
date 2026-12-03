@@ -107,6 +107,7 @@ BEGIN
     IDS_MENU_OPTIONS_CFG    "&Konfigurace..."
 
     IDS_MENU_HELP           "&Nápověda"
+    IDS_MENU_HELP_CONTENTS  "&Obsah\tF1"
     IDS_MENU_HELP_ABOUT     "&O prohlížeči SQLite..."
 
     IDS_TBTT_OPEN           "Otevřít SQLite databázi (Ctrl+O)"

@@ -63,6 +63,10 @@
 
 #define CML_VIEWER_HELP        1560
 #define CM_VIEWER_ABOUT        1561
+#define CM_VIEWER_HELP_CONTENTS 1562
+
+// Help context ID (mapped to a topic in the [ALIAS] section of src/help/*/sqlite.hhp)
+#define IDH_OPEN_DB            1900
 
 #define CM_OPEN_SQLITE_DB      1600
 
@@ -94,6 +98,7 @@
 
 #define IDS_MENU_HELP          2050
 #define IDS_MENU_HELP_ABOUT    2051
+#define IDS_MENU_HELP_CONTENTS 2052
 
 // Tooltip String IDs
 #define IDS_TBTT_OPEN          2500

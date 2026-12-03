@@ -90,12 +90,14 @@ CPluginInterfaceAbstract* WINAPI SalamanderPluginEntry(CSalamanderPluginEntryAbs
     }
 
     SalamanderGeneral = salamander->GetSalamanderGeneral();
+    SalamanderGeneral->SetHelpFileName("sqlite.chm"); // help/LANGUAGE/sqlite.chm next to the host exe
     InitializeWinLibDarkMode(SalamanderGeneral);
     SalamanderGeneral->GetLowerAndUpperCase(&LowerCase, &UpperCase);
     SalamanderGUI = salamander->GetSalamanderGUI();
 
     if (!InitializeWinLib(PluginNameEN, DLLInstance))
         return NULL;
+    SetupWinLibHelp(HtmlHelpCallback);
 
     ViewerAccels = LoadAccelerators(DLLInstance, MAKEINTRESOURCE(IDA_ACCELERATORS));
 

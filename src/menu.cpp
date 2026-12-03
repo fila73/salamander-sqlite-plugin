@@ -37,6 +37,11 @@ BOOL WINAPI CPluginInterfaceForMenuExt::ExecuteMenuItem(CSalamanderForOperations
 
 BOOL WINAPI CPluginInterfaceForMenuExt::HelpForMenuItem(HWND parent, int id)
 {
+    if (id == CM_OPEN_SQLITE_DB)
+    {
+        SalamanderGeneral->OpenHtmlHelp(parent, HHCDisplayContext, IDH_OPEN_DB, FALSE);
+        return TRUE;
+    }
     return FALSE;
 }
 

@@ -2,6 +2,8 @@
 
 Výkonný prohlížeč SQLite databází pro souborového správce **Altap Salamander / Open Salamander**.
 
+Aktuální verze: **0.3** (`FileVersion` souboru `sqlite.spl` se nastavuje v `srcersinfo.rh2` a musí odpovídat značce vydání).
+
 ## Autoři a poděkování
 - **Autoři**: Open Salamander Authors, Red Salamander Authors, Ondřej Kotas ([KRtkovo-eu-AI/salamander](https://github.com/KRtkovo-eu-AI/salamander))
 - **Implementace Dark Mode**: Využívá podporu a host policy tmavého režimu z forku [KRtkovo-eu-AI/salamander](https://github.com/KRtkovo-eu-AI/salamander) od Ondřeje Kotase
@@ -34,6 +36,8 @@ Výkonný prohlížeč SQLite databází pro souborového správce **Altap Salam
   - Plná integrace s tmavým režimem ve forku [KRtkovo-eu-AI/salamander](https://github.com/KRtkovo-eu-AI/salamander) (`PluginDarkMode` / WinLib tématické jádro).
 - **Lokalizace**:
   - Angličtina (`english.slg`) a čeština (`czech.slg`).
+- **Nápověda**:
+  - Vestavěná uživatelská příručka (`sqlite.chm`) v angličtině a češtině: **F1** v prohlížeči, **Nápověda | Obsah**, tlačítko Nápověda v konfiguračním dialogu a nápověda k příkazu v nabídce pluginu.
 
 ## Sestavení (Build)
 
@@ -53,8 +57,18 @@ Výstupní soubory v `build\Release_x64\`:
 
 Pro ladicí sestavení použijte `/p:Configuration=Debug` (`build\Debug_x64\`). Projekty lze otevřít i ve Visual Studiu.
 
+### Sestavení nápovědy
+Zdroje nápovědy jsou v `src\help\english` a `src\help\czech` (projekty HTML Help Workshop `sqlite.hhp`). Nainstalujte HTML Help Workshop (`hhc.exe`, hledá se v `%LOCALAPPDATA%\Programs\HTML Help Workshop` a `C:\Program Files (x86)\HTML Help Workshop`) a spusťte:
+
+```cmd
+src\help\compile.bat
+```
+
+Skript přeloží obě jazykové verze a vytvoří `build\Release_x64\help\english\sqlite.chm` a `build\Release_x64\help\czech\sqlite.chm`. Soubory `.chm` jsou výstup sestavení a do repozitáře se neukládají. Samotný `hhc.exe` při úspěchu vrací kód 1.
+
 ## Instalace do Salamanderu
 
 1. Zkopírujte `sqlite.spl`, `english.slg` a `czech.slg` do složky `plugins/sqlite/` v instalaci Open Salamanderu.
 2. Spusťte Open Salamander, otevřete **Plugins -> Plugins Manager -> Add...** a vyberte `sqlite.spl`.
-3. Stiskněte `F3` na libovolném `.db` nebo `.sqlite` souboru pro okamžité zobrazení!
+3. Zkopírujte soubory nápovědy do složky `help` hostitelského programu (vedle jeho spustitelného souboru) tak, aby je plugin našel jako `help\english\sqlite.chm` a `help\czech\sqlite.chm`. Hostitel vybírá podsložku podle aktuálního jazykového modulu a jinak použije `help\english`.
+4. Stiskněte `F3` na libovolném `.db` nebo `.sqlite` souboru pro okamžité zobrazení!

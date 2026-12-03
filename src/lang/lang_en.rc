@@ -107,6 +107,7 @@ BEGIN
     IDS_MENU_OPTIONS_CFG    "&Configuration..."
 
     IDS_MENU_HELP           "&Help"
+    IDS_MENU_HELP_CONTENTS  "&Contents\tF1"
     IDS_MENU_HELP_ABOUT     "&About SQLite Viewer..."
 
     IDS_TBTT_OPEN           "Open SQLite database (Ctrl+O)"

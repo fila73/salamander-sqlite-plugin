@@ -164,6 +164,16 @@ void OnConfiguration(HWND hParent)
     InConfiguration = FALSE;
 }
 
+void WINAPI HtmlHelpCallback(HWND hWindow, UINT helpID)
+{
+    SalamanderGeneral->OpenHtmlHelp(hWindow, HHCDisplayContext, helpID, FALSE);
+}
+
+void OnHelpContents(HWND hParent)
+{
+    SalamanderGeneral->OpenHtmlHelp(hParent, HHCDisplayTOC, 0, FALSE);
+}
+
 void OnAbout(HWND hParent)
 {
     char buf[1024];
