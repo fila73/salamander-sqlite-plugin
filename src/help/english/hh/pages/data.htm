@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Table data</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Samandarin: Plugins: SQLite Viewer: Table data</div>
+<div class="page">
+<h1>Table data</h1>
+
+<p>The <em>Data</em> view shows the rows of the selected table or view in a grid with grid lines and full-row selection.
+The grid is virtual, so large pages stay fast.</p>
+<h2>Paging</h2>
+<p>Rows are read page by page. Use <strong>View | First Page / Previous Page / Next Page / Last Page</strong>
+(<strong>Alt+Home</strong>, <strong>Alt+Left</strong>, <strong>Alt+Right</strong>, <strong>Alt+End</strong>)
+and the page size list to change the number of rows per page. The status bar shows the current row range and page number.</p>
+<h2>Sorting</h2>
+<p>Click a column header to sort by that column ascending; click it again to switch to descending order.
+Sorting is done by the database for the whole table, not only for the visible page.</p>
+<h2>Filter</h2>
+<p>Type text into the filter box. The grid is reloaded on every change and only rows where <em>any</em> column contains the text are shown
+(every column is converted to text and compared with the SQLite <code>LIKE '%text%'</code> operator, so the match is case-insensitive for ASCII letters).
+The paging starts again from the first page. Clear the box to show all rows.</p>
+<h2>Cell display</h2>
+<ul>
+<li><code>NULL</code> values are shown as <em>[NULL]</em> in dimmed italics.</li>
+<li>BLOB values are shown as <em>&lt;BLOB size&gt;</em>, or <em>&lt;BLOB: kind (size)&gt;</em> when the content is recognized
+(PNG, JPEG, GIF, BMP, WebP, PDF, ZIP, SQLite DB, JSON or Text). Double-click the cell or press <strong>Enter</strong> to open the
+<a href="blob.htm">inspector</a>.</li>
+<li>Text and numbers are aligned according to their type.</li>
+</ul>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Ported by fila73.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Viewer window</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Samandarin: Plugins: SQLite Viewer: Viewer window</div>
+<div class="page">
+<h1>Viewer window</h1>
+
+<p>The top bar of the viewer window contains, from left to right:</p>
+<ul>
+<li><strong>Table list</strong> - each table is shown as <em>name (N rows)</em>, each view as <em>[View] name</em>.</li>
+<li><strong>View selector</strong> - <em>Data</em>, <em>Schema</em> or <em>SQL Query</em>
+(<strong>Ctrl+1</strong>, <strong>Ctrl+2</strong>, <strong>Ctrl+3</strong>).</li>
+<li><strong>Page size</strong> (Data view only) - 50, 100, 200, 500, 1000 or All.</li>
+<li><strong>Filter</strong> box (Data view only) - text <em>Filter rows...</em>; <strong>Ctrl+F</strong> moves the focus here.</li>
+</ul>
+<p>The status bar has three parts:</p>
+<ol>
+<li>Database information: file size in MB, number of tables and the SQLite library version.</li>
+<li>In the Data view: <em>Rows from - to of total (Page x of y)</em>; in the Schema view the table name;
+in the SQL view the number of returned rows or the SQL error text.</li>
+<li>Time needed to load the data in milliseconds.</li>
+</ol>
+<p>The menu bar contains <strong>File</strong>, <strong>Edit</strong>, <strong>View</strong>, <strong>Options</strong> and <strong>Help</strong>.
+A context menu (right mouse button) offers the cell inspector, the copy commands, CSV export and Refresh.
+The <strong>Esc</strong> key closes the window. <strong>F5</strong> reloads the table list and data, or re-runs the query in the SQL view.</p>
+<p>If <a href="config.htm">Save window position on close</a> is selected, the window opens where it was closed.</p>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Ported by fila73.</div>
+</div>
+</body>
+</html>

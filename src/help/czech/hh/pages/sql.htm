@@ -1,0 +1,32 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>SQL dotaz</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Samandarin: Pluginy: SQLite Viewer: SQL dotaz</div>
+<div class="page">
+<h1>SQL dotaz</h1>
+
+<p>Zobrazení <em>SQL Dotaz</em> (<strong>Ctrl+3</strong>) obsahuje editor, tlačítko <em>Execute (Ctrl+Enter)</em> a mřížku výsledků.
+Editor na začátku obsahuje dotaz pro vybranou tabulku (<code>SELECT * FROM "tabulka" LIMIT 100;</code>).</p>
+<ul>
+<li>Dotaz spustíte klávesou <strong>Ctrl+Enter</strong>, tlačítkem nebo příkazem <strong>Zobrazit | Spustit SQL</strong>. <strong>F5</strong> jej spustí znovu.</li>
+<li>Provede se pouze první příkaz z textu.</li>
+<li>Záhlaví sloupců výsledku ukazuje název sloupce a, je-li znám, jeho deklarovaný typ. Stavový řádek ukazuje počet vrácených řádků,
+dobu v milisekundách nebo text chyby SQL.</li>
+<li>Počet čtených řádků omezuje volba <a href="config.htm">Max řádků pro dotaz</a> (výchozí 5000); další řádky se nenačtou.</li>
+<li>Buňky výsledku lze prohlížet a řádky kopírovat stejně jako v zobrazení dat (viz <a href="copyexport.htm">Kopírování a export</a>).</li>
+</ul>
+<p>Databáze je otevřena jen pro čtení s nastavením SQLite <code>query_only</code>, takže příkazy, které by měnily data, skončí chybou.</p>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Portoval fila73.</div>
+</div>
+</body>
+</html>

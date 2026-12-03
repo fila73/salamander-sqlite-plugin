@@ -1,0 +1,36 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Omezení</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Samandarin: Pluginy: SQLite Viewer: Omezení</div>
+<div class="page">
+<h1>Omezení</h1>
+
+<ul>
+<li><strong>Pouze pro čtení.</strong> Databáze se otevírá jen pro čtení a nelze ji upravovat. Příkazy SQL, které mění data, skončí chybou.</li>
+<li><strong>Pouze SQLite 3.</strong> Soubory ve starém formátu SQLite 2 (maska <code>*.sqlite2</code>) se odmítnou.</li>
+<li><strong>Neměnné otevření.</strong> Soubor se otevírá jako neměnný, takže změny provedené jiným programem během zobrazení nemusí být vidět;
+pro jejich zobrazení soubor otevřete znovu.</li>
+<li><strong>Nedůvěryhodné soubory.</strong> Prohlížeč omezuje velikost a složitost dotazů, zakazuje připojování dalších databází a nedůvěřuje schématu
+(spouště a pohledy ze souboru nemohou volat nebezpečné funkce).</li>
+<li><strong>Jeden příkaz SQL.</strong> V editoru SQL se provede jen první příkaz; počet řádků výsledku omezuje volba
+<em>Max řádků pro dotaz</em>.</li>
+<li><strong>Tabulky a pohledy.</strong> Interní tabulky <code>sqlite_*</code> se nevypisují. Zobrazení Schéma neukazuje cizí klíče jako samostatný seznam;
+jsou součástí DDL tabulky.</li>
+<li><strong>Kopírovat jako CSV</strong> je v současné verzi totéž co Kopírovat všechny řádky (text oddělený tabulátory) a kopíruje jen načtenou stránku nebo výsledek.</li>
+<li><strong>BLOBy.</strong> Lze prohlížet jen prvních 8 MB hodnoty BLOB. Export do CSV zapisuje BLOBy jako <code>&lt;BLOB&gt;</code>.</li>
+<li><strong>Filtr</strong> hledá ve všech sloupcích jako v textu pomocí LIKE; nejde o hledání v konkrétním sloupci ani o regulární výrazy.</li>
+</ul>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Portoval fila73.</div>
+</div>
+</body>
+</html>

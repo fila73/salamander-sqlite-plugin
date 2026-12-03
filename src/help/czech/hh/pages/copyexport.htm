@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Kopírování a export</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Samandarin: Pluginy: SQLite Viewer: Kopírování a export</div>
+<div class="page">
+<h1>Kopírování a export</h1>
+
+<h2>Schránka</h2>
+<ul>
+<li><strong>Úpravy | Kopírovat buňku</strong> (<strong>Ctrl+C</strong>) zkopíruje <em>vybraný řádek</em> jako text, sloupce jsou odděleny tabulátory.</li>
+<li><strong>Úpravy | Kopírovat všechny řádky</strong> (<strong>Ctrl+A</strong>) zkopíruje záhlaví a všechny řádky aktuální stránky (zobrazení Data) nebo
+aktuálního výsledku (zobrazení SQL) jako text oddělený tabulátory. Řádky z jiných stránek nekopíruje.</li>
+<li><strong>Úpravy | Kopírovat jako CSV</strong> v současné verzi dělá totéž co <em>Kopírovat všechny řádky</em> (text oddělený tabulátory).</li>
+</ul>
+<h2>Export do CSV</h2>
+<p><strong>Úpravy | Exportovat tabulku do CSV...</strong> (<strong>Ctrl+E</strong>) uloží vybranou tabulku do souboru. Výchozí název souboru je název tabulky
+s příponou <code>.csv</code>. Exportovaný soubor:</p>
+<ul>
+<li>obsahuje <em>všechny</em> řádky tabulky v pořadí databáze; filtr ani řazení mřížky se neuplatní;</li>
+<li>je kódován v UTF-8 se značkou pořadí bajtů, má řádek záhlaví s názvy sloupců a konce řádků CRLF;</li>
+<li>hodnotu <code>NULL</code> zapíše jako prázdné pole a hodnoty BLOB jako text <code>&lt;BLOB&gt;</code>.</li>
+</ul>
+<p>Zpráva potvrdí úspěšný export nebo zobrazí chybu.</p>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Portoval fila73.</div>
+</div>
+</body>
+</html>

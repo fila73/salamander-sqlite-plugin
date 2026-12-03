@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Data tabulky</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Samandarin: Pluginy: SQLite Viewer: Data tabulky</div>
+<div class="page">
+<h1>Data tabulky</h1>
+
+<p>Zobrazení <em>Data</em> ukazuje řádky vybrané tabulky nebo pohledu v mřížce s čarami a výběrem celého řádku.
+Mřížka je virtuální, takže i velké stránky zůstávají rychlé.</p>
+<h2>Stránkování</h2>
+<p>Řádky se čtou po stránkách. Použijte <strong>Zobrazit | První stránka / Předchozí stránka / Další stránka / Poslední stránka</strong>
+(<strong>Alt+Home</strong>, <strong>Alt+Left</strong>, <strong>Alt+Right</strong>, <strong>Alt+End</strong>)
+a seznam velikosti stránky ke změně počtu řádků na stránku. Stavový řádek ukazuje aktuální rozsah řádků a číslo stránky.</p>
+<h2>Řazení</h2>
+<p>Kliknutím na záhlaví sloupce seřadíte data podle tohoto sloupce vzestupně; dalším kliknutím přepnete na sestupné řazení.
+Řadí databáze pro celou tabulku, nikoli jen pro viditelnou stránku.</p>
+<h2>Filtr</h2>
+<p>Napište text do pole filtru. Mřížka se při každé změně znovu načte a zobrazí pouze řádky, kde <em>kterýkoli</em> sloupec obsahuje zadaný text
+(každý sloupec se převede na text a porovná operátorem SQLite <code>LIKE '%text%'</code>, takže se nerozlišují velká a malá písmena ASCII).
+Stránkování začne znovu od první stránky. Vymazáním pole se zobrazí všechny řádky.</p>
+<h2>Zobrazení buněk</h2>
+<ul>
+<li>Hodnoty <code>NULL</code> se zobrazují jako <em>[NULL]</em> tlumeným kurzívním písmem.</li>
+<li>Hodnoty BLOB se zobrazují jako <em>&lt;BLOB velikost&gt;</em>, případně <em>&lt;BLOB: druh (velikost)&gt;</em>, pokud se obsah rozpozná
+(PNG, JPEG, GIF, BMP, WebP, PDF, ZIP, SQLite DB, JSON nebo Text). Dvojitým kliknutím na buňku nebo klávesou <strong>Enter</strong> otevřete
+<a href="blob.htm">prohlížeč</a>.</li>
+<li>Text a čísla se zarovnávají podle typu.</li>
+</ul>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Portoval fila73.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Opening a database</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Samandarin: Plugins: SQLite Viewer: Opening a database</div>
+<div class="page">
+<h1>Opening a database</h1>
+
+<h2>From the file panel</h2>
+<p>Place the cursor on a database file and press <strong>F3</strong>. The plugin is registered for the masks
+<code>*.db;*.sqlite;*.sqlite3;*.db3;*.s3db;*.sl3;*.sqlite2</code>. The plugin also accepts a file whose first 16 bytes
+are the SQLite format 3 signature, regardless of its extension.</p>
+<p>If the viewer for these masks is not assigned to the plugin, assign it in the <strong>Viewers</strong> configuration of the host program.</p>
+<h2>From the Plugins menu</h2>
+<p>Choose <strong>Plugins | SQLite Viewer | Open SQLite Database...</strong> and select a file in the standard Open dialog
+(filter: <code>*.db;*.sqlite;*.sqlite3;*.db3;*.s3db;*.sl3</code> or all files). The file is opened in a new viewer window.</p>
+<h2>From inside the viewer</h2>
+<p>Use <strong>File | Open Database...</strong> (<strong>Ctrl+O</strong>) to load another database into the current window.</p>
+<h2>What happens on open</h2>
+<ul>
+<li>The file header is checked. A file without a valid SQLite 3 signature (for example an old SQLite 2 file registered by the
+<code>*.sqlite2</code> mask) is refused with an error message showing the reason.</li>
+<li>The database is opened read-only; the title bar shows the file path and the version of the SQLite library.</li>
+<li>The first table is selected. The list of tables contains all tables and views except internal <code>sqlite_*</code> tables.</li>
+<li>The view that is shown first is set by <a href="config.htm">Default view</a>.</li>
+</ul>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Ported by fila73.</div>
+</div>
+</body>
+</html>

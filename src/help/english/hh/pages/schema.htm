@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Schema</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Samandarin: Plugins: SQLite Viewer: Schema</div>
+<div class="page">
+<h1>Schema</h1>
+
+<p>The <em>Schema</em> view (<strong>Ctrl+2</strong>) describes the table selected in the table list. It has two parts:</p>
+<ul>
+<li>The upper list shows the columns: <em>#</em> (column position), <em>Name</em>, <em>Type</em> (declared type),
+<em>Not Null</em> (YES/NO), <em>Default</em> and <em>PK</em> (marks primary key columns).</li>
+<li>The lower read-only text shows the <code>CREATE TABLE</code> (or <code>CREATE VIEW</code>) statement stored in the database, followed by the
+<code>CREATE INDEX</code> statements of the indexes of the table. Foreign key constraints are visible as part of the table statement.</li>
+</ul>
+<p>Select another table in the table list to see its schema. You can select and copy the text of the DDL with the mouse and keyboard.</p>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Ported by fila73.</div>
+</div>
+</body>
+</html>

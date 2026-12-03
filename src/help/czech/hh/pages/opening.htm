@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Otevření databáze</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Samandarin: Pluginy: SQLite Viewer: Otevření databáze</div>
+<div class="page">
+<h1>Otevření databáze</h1>
+
+<h2>Z panelu souborů</h2>
+<p>Nastavte kurzor na soubor databáze a stiskněte <strong>F3</strong>. Plugin je registrován pro masky
+<code>*.db;*.sqlite;*.sqlite3;*.db3;*.s3db;*.sl3;*.sqlite2</code>. Plugin přijme také soubor, jehož prvních 16 bajtů
+tvoří signatura formátu SQLite 3, bez ohledu na příponu.</p>
+<p>Pokud prohlížeč pro tyto masky není přiřazen pluginu, přiřaďte jej v konfiguraci <strong>Prohlížečů</strong> hostitelského programu.</p>
+<h2>Z nabídky Pluginy</h2>
+<p>Zvolte <strong>Pluginy | Prohlížeč SQLite | Otevřít SQLite databázi</strong> a vyberte soubor ve standardním dialogu Otevřít
+(filtr: <code>*.db;*.sqlite;*.sqlite3;*.db3;*.s3db;*.sl3</code> nebo všechny soubory). Soubor se otevře v novém okně prohlížeče.</p>
+<h2>Z prohlížeče</h2>
+<p>Příkazem <strong>Soubor | Otevřít databázi...</strong> (<strong>Ctrl+O</strong>) načtete jinou databázi do stávajícího okna.</p>
+<h2>Co se děje při otevření</h2>
+<ul>
+<li>Zkontroluje se hlavička souboru. Soubor bez platné signatury SQLite 3 (například starý soubor SQLite 2 zachycený maskou
+<code>*.sqlite2</code>) se odmítne a zobrazí se chybové hlášení s důvodem.</li>
+<li>Databáze se otevře pouze pro čtení; v záhlaví okna je cesta k souboru a verze knihovny SQLite.</li>
+<li>Vybere se první tabulka. Seznam tabulek obsahuje všechny tabulky a pohledy kromě interních tabulek <code>sqlite_*</code>.</li>
+<li>Zobrazení, které se ukáže jako první, určuje volba <a href="config.htm">Výchozí zobrazení</a>.</li>
+</ul>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Portoval fila73.</div>
+</div>
+</body>
+</html>
