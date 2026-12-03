@@ -12,6 +12,11 @@ DWORD WINAPI CPluginInterfaceForMenuExt::GetMenuItemState(int id, DWORD eventMas
 BOOL WINAPI CPluginInterfaceForMenuExt::ExecuteMenuItem(CSalamanderForOperationsAbstract* salamander,
                                                         HWND parent, int id, DWORD eventMask)
 {
+    if (id == CM_PLUGIN_HELP)
+    {
+        SalamanderGeneral->OpenHtmlHelp(parent, HHCDisplayTOC, 0, FALSE);
+        return FALSE;
+    }
     if (id == CM_OPEN_SQLITE_DB)
     {
         OPENFILENAMEA ofn;
@@ -37,16 +42,15 @@ BOOL WINAPI CPluginInterfaceForMenuExt::ExecuteMenuItem(CSalamanderForOperations
 
 BOOL WINAPI CPluginInterfaceForMenuExt::HelpForMenuItem(HWND parent, int id)
 {
-    if (id == CM_OPEN_SQLITE_DB)
-    {
-        SalamanderGeneral->OpenHtmlHelp(parent, HHCDisplayContext, IDH_OPEN_DB, FALSE);
-        return TRUE;
-    }
-    return FALSE;
+    // F1 on a plugin menu item: open the plugin help (table of contents)
+    SalamanderGeneral->OpenHtmlHelp(parent, HHCDisplayTOC, 0, FALSE);
+    return TRUE;
 }
 
 void WINAPI CPluginInterfaceForMenuExt::BuildMenu(HWND parent, CSalamanderBuildMenuAbstract* salamander)
 {
     salamander->AddMenuItem(-1, LoadStr(IDS_OPEN_DB_TITLE), 0, CM_OPEN_SQLITE_DB, FALSE,
                             MENU_EVENT_TRUE, MENU_EVENT_TRUE, MENU_SKILLLEVEL_ALL);
+    salamander->AddMenuItem(-1, LoadStr(IDS_MENU_HELP), 0, CM_PLUGIN_HELP, FALSE,
+                            MENU_EVENT_TRUE, 0, MENU_SKILLLEVEL_ALL);
 }

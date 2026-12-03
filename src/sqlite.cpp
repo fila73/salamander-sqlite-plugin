@@ -300,6 +300,9 @@ void WINAPI CPluginInterface::Connect(HWND parent, CSalamanderConnectAbstract* s
     // Basic part: register SQLite file masks for internal viewer (F3 / Quick View)
     salamander->AddViewer("*.db;*.sqlite;*.sqlite3;*.db3;*.s3db;*.sl3;*.sqlite2", FALSE);
 
+    salamander->AddMenuItem(-1, LoadStr(IDS_MENU_HELP), 0, CM_PLUGIN_HELP, FALSE,
+                            MENU_EVENT_TRUE, 0, MENU_SKILLLEVEL_ALL);
+
     // Upgrade part: if upgrading from earlier version, force add viewer mask
     if (ConfigVersion < 2)
     {

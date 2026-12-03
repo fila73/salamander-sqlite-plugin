@@ -69,6 +69,7 @@
 #define IDH_OPEN_DB            1900
 
 #define CM_OPEN_SQLITE_DB      1600
+#define CM_PLUGIN_HELP         1601
 
 // String IDs for menus
 #define IDS_MENU_FILES         2000
