@@ -2,7 +2,7 @@
 
 A high-performance SQLite database viewer plugin for **Altap Salamander / Open Salamander**.
 
-Current version: **0.3** (the `FileVersion` of `sqlite.spl` is set in `srcersinfo.rh2` and must match the release tag).
+Current version: **1.1** (release tag `v1.1`). The `FileVersion` of `sqlite.spl` is set in `src\versinfo.rh2` and must match the release tag. Releases `v0.1` and `v0.2` already carried the file version 1.0, so the numbering continues with 1.1 to keep the version order in the plugin catalog.
 
 ## Authors & Credits
 - **Authors**: Open Salamander Authors, Red Salamander Authors, Ondřej Kotas ([KRtkovo-eu-AI/salamander](https://github.com/KRtkovo-eu-AI/salamander))
@@ -37,7 +37,8 @@ Current version: **0.3** (the `FileVersion` of `sqlite.spl` is set in `srcersin
 - **Localization**:
   - English (`english.slg`) and Czech (`czech.slg`).
 - **Help**:
-  - Built-in user guide (`sqlite.chm`) in English and Czech: **F1** in the viewer, **Help | Contents**, the Help button of the configuration dialog and the help of the plugin menu command.
+  - Built-in user guide (`sqlite.chm`) in English and Czech: **F1** in the viewer, **Help | Contents**, the Help button of the configuration dialog, the **Help** item of the plugin menu and F1 on the plugin menu items.
+- **Plugin menu**: **Plugins | SQLite Viewer | Open SQLite Database...** opens a database file in a new viewer window; **Help** opens the user guide.
 
 ## Building
 
@@ -66,9 +67,28 @@ src\help\compile.bat
 
 The script compiles both languages and writes `build\Release_x64\help\english\sqlite.chm` and `build\Release_x64\help\czech\sqlite.chm`. The `.chm` files are build output and are not committed. Note that `hhc.exe` itself returns exit code 1 on success.
 
+The plugin locates and opens the help itself (`src\help.cpp`, `HtmlHelpW` from `hhctrl.ocx`), not through the host's `OpenHtmlHelp`. The language is taken from the language module the plugin loaded (`czech.slg` gives `czech`, anything else `english`), and the first existing file of this list is opened:
+
+1. `<plugin folder>\help\<language>\sqlite.chm`
+2. `<plugin folder>\help\english\sqlite.chm`
+3. `<host folder>\help\<language>\sqlite.chm`
+4. `<host folder>\help\english\sqlite.chm`
+
+If none exists, the plugin shows a message with the folder where the file is expected (item 1).
+
+### Release package layout
+
+The release zip contains the folder `sqlite` (the build output `build\Release_x64\` after `src\help\compile.bat`, without `obj` and the `.lib`/`.exp`/`.pdb` files):
+
+```
+sqlite\sqlite.spl
+sqlite\lang\english.slg, sqlite\lang\czech.slg
+sqlite\help\english\sqlite.chm, sqlite\help\czech\sqlite.chm
+```
+
 ## Installation
 
-1. Copy `sqlite.spl`, `english.slg`, and `czech.slg` to your Open Salamander `plugins/sqlite/` directory (or Open Salamander plugins folder).
+1. Copy the folder `sqlite` (`sqlite.spl`, `lang\english.slg`, `lang\czech.slg`, `help\english\sqlite.chm`, `help\czech\sqlite.chm`) into the `plugins` folder of Open Salamander, so that the plugin is `plugins\sqlite\sqlite.spl`.
 2. Start Open Salamander, go to **Plugins -> Plugins Manager -> Add...** and select `sqlite.spl`.
-3. Copy the help files into the `help` directory of the host program (next to its executable), so that the plugin finds `help\english\sqlite.chm` and `help\czech\sqlite.chm`. The host chooses the language subdirectory from its current language module and falls back to `help\english`.
+3. The help stays in `plugins\sqlite\help\<language>\`; nothing has to be copied into the host's own `help` folder (see the help lookup above).
 4. Press `F3` on any `.db` or `.sqlite` file to view it!

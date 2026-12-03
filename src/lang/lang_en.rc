@@ -156,6 +156,9 @@ BEGIN
     IDS_SCHEMA_FKS_TITLE    "Foreign Keys:"
     IDS_FILE_OPEN_ERROR     "Failed to open database file."
     IDS_FILE_LOCKED         "The file is locked or used by another process."
+    IDS_MENU_OPEN_DB        "&Open SQLite Database..."
+    IDS_HELP_NOT_FOUND      "The help file %s was not found.\n\nIt is expected in the folder:\n%s"
+    IDS_HELP_CANNOT_OPEN    "Unable to open the help: the HTML Help component (hhctrl.ocx) is not available."
 END
 
 #endif // English (U.S.) resources

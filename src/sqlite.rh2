@@ -149,5 +149,8 @@
 #define IDS_SCHEMA_FKS_TITLE   2630
 #define IDS_FILE_OPEN_ERROR    2631
 #define IDS_FILE_LOCKED        2632
+#define IDS_MENU_OPEN_DB       2633
+#define IDS_HELP_NOT_FOUND     2634
+#define IDS_HELP_CANNOT_OPEN   2635
 
 #endif // __SQLITE_RH2

@@ -156,6 +156,9 @@ BEGIN
     IDS_SCHEMA_FKS_TITLE    "Cizí klíče:"
     IDS_FILE_OPEN_ERROR     "Nepodařilo se otevřít soubor databáze."
     IDS_FILE_LOCKED         "Soubor je uzamčen nebo jej využívá jiný proces."
+    IDS_MENU_OPEN_DB        "&Otevřít databázi SQLite..."
+    IDS_HELP_NOT_FOUND      "Soubor nápovědy %s nebyl nalezen.\n\nOčekává se ve složce:\n%s"
+    IDS_HELP_CANNOT_OPEN    "Nápovědu nelze otevřít: komponenta HTML Help (hhctrl.ocx) není k dispozici."
 END
 
 #endif // Czech resources

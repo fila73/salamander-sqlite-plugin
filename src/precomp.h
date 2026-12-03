@@ -62,5 +62,6 @@
 #include "sqlite_engine.h"
 #include "sqlitedarkmode.h"
 #include "dialogs.h"
+#include "help.h"
 #include "viewer.h"
 #include "sqlite.h"

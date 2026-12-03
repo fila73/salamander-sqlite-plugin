@@ -2,7 +2,7 @@
 
 Výkonný prohlížeč SQLite databází pro souborového správce **Altap Salamander / Open Salamander**.
 
-Aktuální verze: **0.3** (`FileVersion` souboru `sqlite.spl` se nastavuje v `srcersinfo.rh2` a musí odpovídat značce vydání).
+Aktuální verze: **1.1** (značka vydání `v1.1`). `FileVersion` souboru `sqlite.spl` se nastavuje v `src\versinfo.rh2` a musí odpovídat značce vydání. Vydání `v0.1` a `v0.2` už měla verzi souboru 1.0, proto číslování pokračuje verzí 1.1, aby pořadí verzí v katalogu pluginů sedělo.
 
 ## Autoři a poděkování
 - **Autoři**: Open Salamander Authors, Red Salamander Authors, Ondřej Kotas ([KRtkovo-eu-AI/salamander](https://github.com/KRtkovo-eu-AI/salamander))
@@ -37,7 +37,8 @@ Aktuální verze: **0.3** (`FileVersion` souboru `sqlite.spl` se nastavuje v `sr
 - **Lokalizace**:
   - Angličtina (`english.slg`) a čeština (`czech.slg`).
 - **Nápověda**:
-  - Vestavěná uživatelská příručka (`sqlite.chm`) v angličtině a češtině: **F1** v prohlížeči, **Nápověda | Obsah**, tlačítko Nápověda v konfiguračním dialogu a nápověda k příkazu v nabídce pluginu.
+  - Vestavěná uživatelská příručka (`sqlite.chm`) v angličtině a češtině: **F1** v prohlížeči, **Nápověda | Obsah**, tlačítko Nápověda v konfiguračním dialogu, položka **Nápověda** v nabídce pluginu a F1 na položkách nabídky pluginu.
+- **Nabídka pluginu**: **Pluginy | Prohlížeč SQLite | Otevřít databázi SQLite...** otevře soubor databáze v novém okně prohlížeče; **Nápověda** otevře uživatelskou příručku.
 
 ## Sestavení (Build)
 
@@ -66,9 +67,28 @@ src\help\compile.bat
 
 Skript přeloží obě jazykové verze a vytvoří `build\Release_x64\help\english\sqlite.chm` a `build\Release_x64\help\czech\sqlite.chm`. Soubory `.chm` jsou výstup sestavení a do repozitáře se neukládají. Samotný `hhc.exe` při úspěchu vrací kód 1.
 
+Plugin nápovědu hledá a otevírá sám (`src\help.cpp`, `HtmlHelpW` z `hhctrl.ocx`), ne přes hostitelovo `OpenHtmlHelp`. Jazyk určí podle jazykového modulu, který načetl (`czech.slg` znamená `czech`, cokoli jiného `english`), a otevře první existující soubor z tohoto seznamu:
+
+1. `<složka pluginu>\help\<jazyk>\sqlite.chm`
+3. Nápověda zůstává v `plugins/sqlite/help/<jazyk>/`; do vlastní složky `help` hostitele se nic kopírovat nemusí (viz hledání nápovědy výše).
+3. `<složka hostitele>\help\<jazyk>\sqlite.chm`
+4. `<složka hostitele>\help\english\sqlite.chm`
+
+Pokud žádný neexistuje, plugin zobrazí hlášení se složkou, kde soubor očekává (bod 1).
+
+### Struktura instalačního balíčku
+
+Zip vydání obsahuje složku `sqlite` (výstup sestavení `build\Release_x64\` po spuštění `src\help\compile.bat`, bez `obj` a souborů `.lib`/`.exp`/`.pdb`):
+
+```
+sqlite\sqlite.spl
+sqlite\lang\english.slg, sqlite\lang\czech.slg
+sqlite\help\english\sqlite.chm, sqlite\help\czech\sqlite.chm
+```
+
 ## Instalace do Salamanderu
 
-1. Zkopírujte `sqlite.spl`, `english.slg` a `czech.slg` do složky `plugins/sqlite/` v instalaci Open Salamanderu.
+1. Zkopírujte složku `sqlite` (`sqlite.spl`, `lang/english.slg`, `lang/czech.slg`, `help/english/sqlite.chm`, `help/czech/sqlite.chm`) do složky `plugins` Open Salamandera, aby plugin ležel v `plugins/sqlite/sqlite.spl`.
 2. Spusťte Open Salamander, otevřete **Plugins -> Plugins Manager -> Add...** a vyberte `sqlite.spl`.
 3. Zkopírujte soubory nápovědy do složky `help` hostitelského programu (vedle jeho spustitelného souboru) tak, aby je plugin našel jako `help\english\sqlite.chm` a `help\czech\sqlite.chm`. Hostitel vybírá podsložku podle aktuálního jazykového modulu a jinak použije `help\english`.
 4. Stiskněte `F3` na libovolném `.db` nebo `.sqlite` souboru pro okamžité zobrazení!

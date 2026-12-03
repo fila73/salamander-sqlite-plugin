@@ -59,7 +59,7 @@ INT_PTR CConfigPageViewer::DialogProc(UINT uMsg, WPARAM wParam, LPARAM lParam)
     if (uMsg == WM_INITDIALOG)
     {
         HWND hComboPage = GetDlgItem(HWindow, IDC_CFG_PAGESIZE);
-        const char* sizes[] = { "50", "100", "200", "500", "1000", "All" };
+        const char* sizes[] = { "50", "100", "200", "500", "1000", LoadStr(IDS_PAGE_ALL) };
         int sizeVals[] = { 50, 100, 200, 500, 1000, 0 };
         int selIdx = 2; // 200
         for (int i = 0; i < 6; ++i)
@@ -166,12 +166,12 @@ void OnConfiguration(HWND hParent)
 
 void WINAPI HtmlHelpCallback(HWND hWindow, UINT helpID)
 {
-    SalamanderGeneral->OpenHtmlHelp(hWindow, HHCDisplayContext, helpID, FALSE);
+    OpenPluginHelp(hWindow, helpID);
 }
 
 void OnHelpContents(HWND hParent)
 {
-    SalamanderGeneral->OpenHtmlHelp(hParent, HHCDisplayTOC, 0, FALSE);
+    OpenPluginHelp(hParent);
 }
 
 void OnAbout(HWND hParent)
