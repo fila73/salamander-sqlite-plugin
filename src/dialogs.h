@@ -51,3 +51,5 @@ public:
 
 void OnConfiguration(HWND hParent);
 void OnAbout(HWND hParent);
+void OnHelpContents(HWND hParent);
+void WINAPI HtmlHelpCallback(HWND hWindow, UINT helpID); // for SetupWinLibHelp()

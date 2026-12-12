@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="Microsoft&reg; HTML Help Workshop 4.1">
+<!-- Sitemap 1.0 -->
+</HEAD>
+<BODY>
+<UL>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Data tabulky">
+		<param name="Local" value="hh\pages\data.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Klávesové zkratky">
+		<param name="Local" value="hh\pages\shortcuts.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Konfigurace">
+		<param name="Local" value="hh\pages\config.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Kopírování a export">
+		<param name="Local" value="hh\pages\copyexport.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Okno prohlížeèe">
+		<param name="Local" value="hh\pages\viewer.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Omezení">
+		<param name="Local" value="hh\pages\limitations.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Otevøení databáze">
+		<param name="Local" value="hh\pages\opening.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Prohlížeè buòky a BLOBu">
+		<param name="Local" value="hh\pages\blob.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="SQL dotaz">
+		<param name="Local" value="hh\pages\sql.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Schéma">
+		<param name="Local" value="hh\pages\schema.htm">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Úvod">
+		<param name="Local" value="hh\pages\introduction.htm">
+		</OBJECT>
+</UL>
+</BODY>
+</HTML>

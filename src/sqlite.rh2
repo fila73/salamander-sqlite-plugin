@@ -63,8 +63,13 @@
 
 #define CML_VIEWER_HELP        1560
 #define CM_VIEWER_ABOUT        1561
+#define CM_VIEWER_HELP_CONTENTS 1562
+
+// Help context ID (mapped to a topic in the [ALIAS] section of src/help/*/sqlite.hhp)
+#define IDH_OPEN_DB            1900
 
 #define CM_OPEN_SQLITE_DB      1600
+#define CM_PLUGIN_HELP         1601
 
 // String IDs for menus
 #define IDS_MENU_FILES         2000
@@ -94,6 +99,7 @@
 
 #define IDS_MENU_HELP          2050
 #define IDS_MENU_HELP_ABOUT    2051
+#define IDS_MENU_HELP_CONTENTS 2052
 
 // Tooltip String IDs
 #define IDS_TBTT_OPEN          2500
@@ -143,5 +149,8 @@
 #define IDS_SCHEMA_FKS_TITLE   2630
 #define IDS_FILE_OPEN_ERROR    2631
 #define IDS_FILE_LOCKED        2632
+#define IDS_MENU_OPEN_DB       2633
+#define IDS_HELP_NOT_FOUND     2634
+#define IDS_HELP_CANNOT_OPEN   2635
 
 #endif // __SQLITE_RH2

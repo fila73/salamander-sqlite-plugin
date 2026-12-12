@@ -1,0 +1,29 @@
+[OPTIONS]
+Auto Index=Yes
+Compatibility=1.1 or later
+Compiled file=sqlite.chm
+Contents file=sqlite.hhc
+Default Window=main
+Default topic=hh\pages\introduction.htm
+Display compile progress=No
+Full-text search=Yes
+Index file=sqlite.hhk
+Language=0x409 English (United States)
+Title=SQLite Viewer Help
+
+[WINDOWS]
+main="SQLite Viewer Help","sqlite.hhc","sqlite.hhk","hh\pages\introduction.htm","hh\pages\introduction.htm",,,,,0x23520,200,0x180e,[0,0,800,600],,,,,,,0
+
+[FILES]
+hh\salamander_help.css
+hh\salamander_help_shared.css
+
+[ALIAS]
+IDD_CFGPAGEVIEWER=hh\pages\config.htm
+IDH_OPEN_DB=hh\pages\opening.htm
+
+[MAP]
+#include "..\..\sqlite.rh2"
+#include "..\..\lang\lang.rh"
+
+[INFOTYPES]

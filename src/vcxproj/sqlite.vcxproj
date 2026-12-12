@@ -100,6 +100,7 @@
     <ClCompile Include="..\blob_dialog.cpp" />
     <ClCompile Include="..\dialogs.cpp" />
     <ClCompile Include="..\menu.cpp" />
+    <ClCompile Include="..\help.cpp" />
     <ClCompile Include="..\sqlite.cpp" />
     <ClCompile Include="..\sqlite_engine.cpp" />
     <ClCompile Include="..\sqlitedarkmode.cpp" />
@@ -169,6 +170,7 @@
   <ItemGroup>
     <ClInclude Include="..\blob_dialog.h" />
     <ClInclude Include="..\dialogs.h" />
+    <ClInclude Include="..\help.h" />
     <ClInclude Include="..\precomp.h" />
     <ClInclude Include="..\sqlite.h" />
     <ClInclude Include="..\sqlite.rh" />

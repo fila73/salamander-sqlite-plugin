@@ -1,0 +1,36 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Limitations</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Salamander: Plugins: SQLite Viewer: Limitations</div>
+<div class="page">
+<h1>Limitations</h1>
+
+<ul>
+<li><strong>Read-only.</strong> The database is opened read-only and can not be edited. SQL statements that modify data fail.</li>
+<li><strong>SQLite 3 only.</strong> Files in the old SQLite 2 format (mask <code>*.sqlite2</code>) are refused.</li>
+<li><strong>Immutable open.</strong> The file is opened as immutable, so changes made to it by another program while the viewer is open
+are not guaranteed to be visible; open the file again to see them.</li>
+<li><strong>Untrusted files.</strong> The viewer limits the size and complexity of queries, forbids attaching other databases and does not
+trust the schema (triggers and views from the file cannot call unsafe functions).</li>
+<li><strong>One SQL statement.</strong> Only the first statement in the SQL editor is executed; the number of result rows is limited by
+<em>Max query rows</em>.</li>
+<li><strong>Tables and views.</strong> Internal <code>sqlite_*</code> tables are not listed. The Schema view does not show foreign keys as a separate list;
+they are part of the table DDL.</li>
+<li><strong>Copy as CSV</strong> is currently the same as Copy All Rows (tab-separated), and copy affects only the loaded page or result.</li>
+<li><strong>BLOBs.</strong> Only the first 8 MB of a BLOB value can be inspected. CSV export writes BLOBs as <code>&lt;BLOB&gt;</code>.</li>
+<li><strong>Filter</strong> searches all columns as text with LIKE; it is not a column-specific or regular expression search.</li>
+</ul>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Ported by fila73.</div>
+</div>
+</body>
+</html>

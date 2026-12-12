@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Copying and exporting</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Salamander: Plugins: SQLite Viewer: Copying and exporting</div>
+<div class="page">
+<h1>Copying and exporting</h1>
+
+<h2>Clipboard</h2>
+<ul>
+<li><strong>Edit | Copy Cell</strong> (<strong>Ctrl+C</strong>) copies the <em>selected row</em> as text with the columns separated by tabs.</li>
+<li><strong>Edit | Copy All Rows</strong> (<strong>Ctrl+A</strong>) copies the header and all rows of the current page (Data view) or of the
+current result (SQL view) as tab-separated text. It does not copy rows of other pages.</li>
+<li><strong>Edit | Copy as CSV</strong> currently performs the same operation as <em>Copy All Rows</em> (tab-separated text).</li>
+</ul>
+<h2>Export to CSV</h2>
+<p><strong>Edit | Export Table to CSV...</strong> (<strong>Ctrl+E</strong>) saves the selected table to a file. The default file name is the table name with the
+<code>.csv</code> extension. The export file:</p>
+<ul>
+<li>contains <em>all</em> rows of the table, in the database order; the filter and sorting of the grid are not applied;</li>
+<li>is encoded as UTF-8 with a byte order mark, with a header row of column names and CRLF line ends;</li>
+<li>writes <code>NULL</code> as an empty field and BLOB values as the text <code>&lt;BLOB&gt;</code>.</li>
+</ul>
+<p>A message confirms the successful export or shows the error.</p>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Ported by fila73.</div>
+</div>
+</body>
+</html>

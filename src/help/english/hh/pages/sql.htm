@@ -1,0 +1,32 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>SQL query</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Salamander: Plugins: SQLite Viewer: SQL query</div>
+<div class="page">
+<h1>SQL query</h1>
+
+<p>The <em>SQL Query</em> view (<strong>Ctrl+3</strong>) contains an editor, the <em>Execute (Ctrl+Enter)</em> button and a result grid.
+The editor initially contains a query for the selected table (<code>SELECT * FROM "table" LIMIT 100;</code>).</p>
+<ul>
+<li>Press <strong>Ctrl+Enter</strong>, the button, or <strong>View | Execute SQL</strong> to run the query. <strong>F5</strong> runs it again.</li>
+<li>Only the first statement of the text is executed.</li>
+<li>Result column headers show the column name and, when known, its declared type. The status bar shows the number of returned rows,
+the time in milliseconds, or the SQL error message.</li>
+<li>The number of rows read is limited by <a href="config.htm">Max query rows</a> (5000 by default); further rows are not loaded.</li>
+<li>Cells of the result can be inspected, and rows copied, as in the data view (see <a href="copyexport.htm">Copying and exporting</a>).</li>
+</ul>
+<p>The database is opened read-only with the SQLite <code>query_only</code> setting, so statements that would change data fail with an error.</p>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Ported by fila73.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Cell and BLOB inspector</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Salamander: Plugins: SQLite Viewer: Cell and BLOB inspector</div>
+<div class="page">
+<h1>Cell and BLOB inspector</h1>
+
+<p>Open the inspector with a double-click on a cell, with <strong>Enter</strong> on the selected row, or with
+<strong>Edit | View Cell / BLOB Details...</strong>. The cell is the one under the mouse pointer, otherwise the first column of the selected row.</p>
+<p>The window shows the column name, the type, the size (for images also the pixel dimensions) and offers these views:</p>
+<ul>
+<li><strong>Hex View</strong> - hexadecimal dump of the data.</li>
+<li><strong>Text View</strong> - the data as plain text.</li>
+<li><strong>Image Preview</strong> - available for PNG, JPEG, GIF, BMP and WebP BLOBs that can be decoded.</li>
+</ul>
+<p>The buttons <strong>Save to File...</strong> (saves the data as <code>.bin</code>, images as <code>.bmp</code>, text as <code>.txt</code>),
+<strong>Copy</strong> (copies the hex dump in the hex view, otherwise the text) and <strong>Close</strong> are at the bottom.</p>
+<p>At most the first 8 MB of a BLOB are loaded into the inspector.</p>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Ported by fila73.</div>
+</div>
+</body>
+</html>

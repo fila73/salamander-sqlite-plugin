@@ -63,6 +63,8 @@ static MENU_TEMPLATE_ITEM ViewerMenuTemplate[] =
 
     // Help
     {MNTT_PB, IDS_MENU_HELP, MNTS_B | MNTS_I | MNTS_A, CML_VIEWER_HELP, -1, 0, NULL},
+    {MNTT_IT, IDS_MENU_HELP_CONTENTS, MNTS_B | MNTS_I | MNTS_A, CM_VIEWER_HELP_CONTENTS, -1, 0, NULL},
+    {MNTT_SP, -1, MNTS_B | MNTS_I | MNTS_A, 0, -1, 0, NULL},
     {MNTT_IT, IDS_MENU_HELP_ABOUT, MNTS_B | MNTS_I | MNTS_A, CM_VIEWER_ABOUT, -1, 0, NULL},
     {MNTT_PE},
 
@@ -1249,6 +1251,10 @@ LRESULT CViewerWindow::WindowProc(UINT uMsg, WPARAM wParam, LPARAM lParam)
 
         case CM_VIEWER_CFG:
             OnConfiguration(HWindow);
+            return 0;
+
+        case CM_VIEWER_HELP_CONTENTS:
+            OnHelpContents(HWindow);
             return 0;
 
         case CM_VIEWER_ABOUT:

@@ -90,12 +90,14 @@ CPluginInterfaceAbstract* WINAPI SalamanderPluginEntry(CSalamanderPluginEntryAbs
     }
 
     SalamanderGeneral = salamander->GetSalamanderGeneral();
+    // help: sqlite.chm is located and opened by OpenPluginHelp() (help.cpp), not by the host
     InitializeWinLibDarkMode(SalamanderGeneral);
     SalamanderGeneral->GetLowerAndUpperCase(&LowerCase, &UpperCase);
     SalamanderGUI = salamander->GetSalamanderGUI();
 
     if (!InitializeWinLib(PluginNameEN, DLLInstance))
         return NULL;
+    SetupWinLibHelp(HtmlHelpCallback);
 
     ViewerAccels = LoadAccelerators(DLLInstance, MAKEINTRESOURCE(IDA_ACCELERATORS));
 
@@ -297,6 +299,12 @@ void WINAPI CPluginInterface::Connect(HWND parent, CSalamanderConnectAbstract* s
 {
     // Basic part: register SQLite file masks for internal viewer (F3 / Quick View)
     salamander->AddViewer("*.db;*.sqlite;*.sqlite3;*.db3;*.s3db;*.sl3;*.sqlite2", FALSE);
+
+    salamander->AddMenuItem(-1, LoadStr(IDS_MENU_OPEN_DB), 0, CM_OPEN_SQLITE_DB, FALSE,
+                            MENU_EVENT_TRUE, MENU_EVENT_TRUE, MENU_SKILLLEVEL_ALL);
+    salamander->AddMenuItem(-1, NULL, 0, 0, FALSE, 0, 0, MENU_SKILLLEVEL_ALL); // separator
+    salamander->AddMenuItem(-1, LoadStr(IDS_MENU_HELP), 0, CM_PLUGIN_HELP, FALSE,
+                            MENU_EVENT_TRUE, 0, MENU_SKILLLEVEL_ALL);
 
     // Upgrade part: if upgrading from earlier version, force add viewer mask
     if (ConfigVersion < 2)

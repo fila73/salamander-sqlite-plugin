@@ -12,6 +12,11 @@ DWORD WINAPI CPluginInterfaceForMenuExt::GetMenuItemState(int id, DWORD eventMas
 BOOL WINAPI CPluginInterfaceForMenuExt::ExecuteMenuItem(CSalamanderForOperationsAbstract* salamander,
                                                         HWND parent, int id, DWORD eventMask)
 {
+    if (id == CM_PLUGIN_HELP)
+    {
+        OpenPluginHelp(parent);
+        return FALSE;
+    }
     if (id == CM_OPEN_SQLITE_DB)
     {
         OPENFILENAMEA ofn;
@@ -24,24 +29,27 @@ BOOL WINAPI CPluginInterfaceForMenuExt::ExecuteMenuItem(CSalamanderForOperations
         ofn.lpstrFilter = LoadStr(IDS_OPEN_DB_FILTER);
         ofn.nFilterIndex = 1;
         ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
-        ofn.lpstrTitle = LoadStr(IDS_OPEN_DB_TITLE);
+        char title[200];
+        lstrcpyn(title, LoadStr(IDS_OPEN_DB_TITLE), 200);
+        ofn.lpstrTitle = title;
 
         if (GetOpenFileNameA(&ofn))
         {
             InterfaceForViewer.ViewFile(szFile, -1, -1, -1, -1, SW_SHOWNORMAL, FALSE, FALSE, NULL, NULL, NULL, -1, -1);
         }
-        return TRUE;
+        return FALSE; // the command does not work with the panel selection
     }
     return FALSE;
 }
 
 BOOL WINAPI CPluginInterfaceForMenuExt::HelpForMenuItem(HWND parent, int id)
 {
-    return FALSE;
+    // F1 on a plugin menu item: "Open SQLite Database..." opens its topic, other items the contents
+    OpenPluginHelp(parent, id == CM_OPEN_SQLITE_DB ? IDH_OPEN_DB : 0);
+    return TRUE;
 }
 
 void WINAPI CPluginInterfaceForMenuExt::BuildMenu(HWND parent, CSalamanderBuildMenuAbstract* salamander)
 {
-    salamander->AddMenuItem(-1, LoadStr(IDS_OPEN_DB_TITLE), 0, CM_OPEN_SQLITE_DB, FALSE,
-                            MENU_EVENT_TRUE, MENU_EVENT_TRUE, MENU_SKILLLEVEL_ALL);
+    // not used: the plugin does not set FUNCTION_DYNAMICMENUEXT, its menu items are added in Connect()
 }

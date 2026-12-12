@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Okno prohlížeče</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+
+<body>
+<div id="help_page">
+<div class="header">Open Salamander: Pluginy: SQLite Viewer: Okno prohlížeče</div>
+<div class="page">
+<h1>Okno prohlížeče</h1>
+
+<p>Horní lišta okna prohlížeče obsahuje zleva doprava:</p>
+<ul>
+<li><strong>Seznam tabulek</strong> - každá tabulka je uvedena jako <em>název (N rows)</em>, každý pohled jako <em>[View] název</em>.</li>
+<li><strong>Volba zobrazení</strong> - <em>Data</em>, <em>Schéma</em> nebo <em>SQL Dotaz</em>
+(<strong>Ctrl+1</strong>, <strong>Ctrl+2</strong>, <strong>Ctrl+3</strong>).</li>
+<li><strong>Velikost stránky</strong> (jen v zobrazení Data) - 50, 100, 200, 500, 1000 nebo All.</li>
+<li><strong>Filtr</strong> (jen v zobrazení Data) - pole s textem <em>Filter rows...</em>; <strong>Ctrl+F</strong> sem přesune fokus.</li>
+</ul>
+<p>Stavový řádek má tři části:</p>
+<ol>
+<li>Informace o databázi: velikost souboru v MB, počet tabulek a verze knihovny SQLite.</li>
+<li>V zobrazení Data: <em>Rows od - do of celkem (Page x of y)</em>; v zobrazení Schéma název tabulky;
+v zobrazení SQL počet vrácených řádků nebo text chyby SQL.</li>
+<li>Doba načtení dat v milisekundách.</li>
+</ol>
+<p>Nabídka obsahuje <strong>Soubor</strong>, <strong>Úpravy</strong>, <strong>Zobrazit</strong>, <strong>Možnosti</strong> a <strong>Nápověda</strong>.
+Místní nabídka (pravé tlačítko myši) nabízí prohlížeč buňky, příkazy kopírování, export do CSV a Obnovit.
+Klávesa <strong>Esc</strong> okno zavře. <strong>F5</strong> znovu načte seznam tabulek a data, případně v zobrazení SQL znovu spustí dotaz.</p>
+<p>Je-li zapnuta volba <a href="config.htm">Uložit při zavření</a>, otevře se okno tam, kde bylo zavřeno.</p>
+
+</div>
+<div class="footer">&#169; 2026 Open Salamander Authors, Red Salamander Authors &amp; Ondrej Kotas. Portoval fila73.</div>
+</div>
+</body>
+</html>
